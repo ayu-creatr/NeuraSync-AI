@@ -1,0 +1,113 @@
+# NeuraAI - Agent Rules
+
+Version: 1.0
+
+Editor-agnostic rules for any AI coding agent working on this repo —
+Antigravity, Cursor, Claude Code, GPT, Gemini CLI, Roo Code, or any
+other. These rules are the source of truth for agent behavior. If
+any other document seems to conflict, these rules win for *process*;
+`database_schema.md`, `techstack.md`, `folder_structure.md`, and
+`implementaion.md` win for *content* (schema, stack choice, layout,
+phase order respectively).
+
+---
+
+# Hard Rules
+
+Never invent an API endpoint that isn't in `api_specification.md`.
+If a needed endpoint is missing from that doc, add it there first,
+then implement it — don't implement first and document later.
+
+Never invent a database table or column that isn't in
+`database_schema.md`. Same rule: update the doc first.
+
+Never skip a phase in `implementaion.md`. Phases are ordered
+intentionally (e.g. AI-HABIT in Phase 11 depends on IMU + Camera
+frameworks from Phases 7-8). Do not implement a later phase's
+feature early, even if it looks convenient.
+
+Never implement a phase marked "DO NOT IMPLEMENT" in the current or
+earlier phase's section.
+
+Always follow `requirements.md` for what a feature must do, and
+`techstack.md` for what technology to build it with. If the two seem
+to disagree, stop and ask rather than guessing.
+
+Always use Riverpod for Flutter state management (per
+`techstack.md` §7) and the Repository Pattern on both frontend and
+backend. Never call an API client directly from a UI widget.
+
+Never mix AI-HABIT and AI-CIMT logic. AI-CIMT is IMU-only and must
+never read from `camera_sessions` or `ai_habit_results`
+(`database_schema.md` Rule 2).
+
+Keep the Therapist module and Caregiver module independent from the
+Patient module. `features/patient/` must never import from
+`features/therapist/` or `features/caregiver/`, and vice versa.
+Shared code goes in `shared/` only (`folder_structure.md`).
+
+Single Flutter app, single build. Never scaffold separate apps per
+role — role shells are chosen by the Role Router after login
+(`implementaion.md` Overall Architecture).
+
+Every backend endpoint restricted to a role must enforce that role
+server-side (role guard middleware), never rely on the frontend
+hiding a button as the only protection.
+
+---
+
+# Before Writing Code
+
+1. Check `implementaion.md` — which phase are we in? Confirm all
+   prior phases are complete.
+2. Check `database_schema.md` — do the tables/columns needed already
+   exist? If not, add them there first.
+3. Check `api_specification.md` — does the endpoint exist? If not,
+   define it there first.
+4. Check `folder_structure.md` — where does this file belong?
+5. Check `ui_ux_guidelines.md` — for any UI work, confirm colors,
+   spacing, and components come from `AppTheme`, not hardcoded
+   values.
+
+If any of these documents don't yet cover what you need, stop and
+flag the gap rather than filling it with an assumption.
+
+---
+
+# Code Quality Rules
+
+- No business logic inside UI widgets or API routers — routers call
+  services, services contain logic, repositories touch the DB only.
+- No raw SQL — use the ORM / query builder.
+- No duplicated widgets or duplicated business logic — search first.
+- Use immutable data models (Dart: `freezed`/`equatable`; Python:
+  Pydantic schemas).
+- Every API response follows the standard envelope:
+
+```json
+{
+  "success": true,
+  "message": "string",
+  "data": {}
+}
+```
+
+- Add type hints (Python) / strong typing (Dart) everywhere. No
+  `dynamic` or `Any` unless justified in a comment.
+- Add logging at service boundaries, not inside tight loops.
+- Write a unit test for new business logic in the same PR that adds
+  it — not "later."
+- Every phase must remain independently runnable/deployable before
+  moving to the next (`implementaion.md`).
+
+---
+
+# When Uncertain
+
+If a request conflicts with an existing document, or a document is
+silent on something needed right now: say so explicitly and propose
+the smallest addition to the relevant doc, rather than silently
+improvising. Consistency across phases matters more than speed on
+any single phase.
+
+End of Document

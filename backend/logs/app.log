@@ -1,0 +1,81 @@
+2026-08-08 23:25:06.043 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-09 21:54:25.556 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-09 22:22:57.935 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-09 22:23:53.910 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 22:04:18.969 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 22:25:11.258 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 22:25:50.859 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 22:41:39.363 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 22:41:50.007 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:32:25.691 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:32:49.779 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:33:01.900 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:33:08.025 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:33:18.487 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:33:31.169 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-10 23:42:21.879 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-11 00:02:31.394 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-11 00:05:03.706 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-11 00:10:34.927 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-11 00:12:36.216 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-11 00:17:48.863 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:03:31.803 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:08:47.025 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:13:21.852 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:13:24.965 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:13:41.106 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:15:55.733 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:15:59.910 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:18:21.304 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:18:28.706 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:18:38.754 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:18:48.194 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:18:55.298 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:19:54.305 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:20:16.218 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:20:22.985 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:22:42.203 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:22:49.148 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:22:55.127 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:23:00.497 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:23:35.959 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:23:41.744 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:27:01.948 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:27:11.211 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:27:20.255 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:27:25.341 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:29:22.016 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:29:27.923 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:29:32.669 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:30:00.680 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:30:18.283 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:30:26.567 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:47:45.985 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:47:49.796 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:47:53.632 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:47:58.791 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:48:03.201 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:48:10.798 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:48:16.027 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:48:20.992 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:48:25.228 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:49:18.058 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/intelligence
+2026-08-12 17:52:12.920 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:52:31.745 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:54:50.846 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:54:54.976 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:55:01.265 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:55:06.783 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:55:11.645 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 17:56:24.252 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [403]: Access denied. User role 'patient' is not authorized for this resource. on /api/v1/therapist/patients
+2026-08-12 18:00:25.456 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 18:00:31.749 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/intelligence
+2026-08-12 18:00:31.882 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/vault
+2026-08-12 18:00:40.290 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/intelligence
+2026-08-12 18:00:40.970 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/vault
+2026-08-12 18:01:22.254 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 18:01:26.818 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/intelligence
+2026-08-12 18:01:26.836 | ERROR    | app.core.exceptions:neura_exception_handler:51 - NeuraException [401]: Invalid or expired token. on /api/v1/reports/patient/00000000-0000-0000-0000-000000000000/vault
+2026-08-12 18:04:09.087 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-12 21:22:20.861 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.
+2026-08-18 00:07:36.956 | INFO     | app.core.logging:setup_logging:26 - Logging configuration initialized successfully.

@@ -1,0 +1,488 @@
+Overall Flow
+Patient registers
+
+↓
+
+NeuraAI App
+
+↓
+
+Daily Missions Generated
+
+↓
+
+Patient performs assigned activities
+
+↓
+
+AI-HABIT evaluates every activity
+
+↓
+
+Gamification rewards patient
+
+↓
+
+Throughout the rest of the day
+
+↓
+
+AI-CIMT silently monitors arm usage
+
+↓
+
+Patient uploads reports whenever available
+
+↓
+
+Therapist later reviews progress during clinic visits
+
+Notice that AI-HABIT and AI-CIMT are running independently, even though they both contribute data to the same patient profile.
+
+AI-HABIT
+Purpose
+
+AI-HABIT is not continuous monitoring.
+
+It is a guided home rehabilitation module.
+
+The patient opens the app and performs today's assigned activities.
+
+Step 1 — Activity Library
+
+The app contains a predefined library of rehabilitation activities.
+
+Examples
+
+Fold towel
+Open bottle
+Brush teeth
+Carry tray
+Button shirt
+Stack cups
+Wipe table
+Pick up blocks
+Drink from cup
+Open drawer
+
+These activities are designed by rehabilitation experts and stored inside the application.
+
+Step 2 — Daily Mission Generation
+
+Instead of asking the patient to complete all activities every day,
+
+the app creates today's missions.
+
+Example
+
+Today's Mission
+
+⭐ Fold towel
+
+⭐ Brush teeth
+
+⭐ Carry tray
+
+⭐ Open bottle
+
+This keeps therapy short, engaging, and avoids repetition.
+
+These missions are then wrapped inside the gamification system.
+
+Step 3 — AI-HABIT Evaluation
+
+When the patient starts a mission,
+
+three components become active simultaneously.
+
+Camera
+
+Understands
+
+Which activity is happening?
+Which object is present?
+Is the correct object being used?
+Are both hands visible?
+Was the task completed?
+Bilateral IMUs
+
+Measure
+
+Left wrist motion
+Right wrist motion
+Smoothness
+Speed
+Symmetry
+Repetitions
+Contribution of each arm
+AI Fusion Engine
+
+Combines both inputs.
+
+Example
+
+Mission
+
+Open Bottle
+
+Camera
+
+Bottle detected
+
+Both hands visible
+
+Bottle opened successfully
+
+IMU
+
+Affected hand
+
+47%
+
+Healthy hand
+
+53%
+
+AI concludes
+
+Mission Completed
+
+Score
+
+92%
+
+Affected hand participated adequately.
+
+Step 4 — Gamification
+
+AI-HABIT sends
+
+Score
+
+↓
+
+Gamification
+
+↓
+
+XP
+
+↓
+
+Badges
+
+↓
+
+Daily streak
+
+↓
+
+Mission complete
+
+Gamification never analyzes movement.
+
+It only rewards AI-HABIT's evaluation.
+
+AI-CIMT
+
+This is an entirely different module.
+
+Its purpose is not therapy evaluation.
+
+It answers one question.
+
+"During normal life, how much is the affected arm actually being used?"
+
+When does it run?
+
+Not only during therapy.
+
+It runs quietly throughout the day.
+
+The patient doesn't need to open a therapy session.
+
+The IMUs simply continue recording movement.
+
+Inputs
+
+Only bilateral IMUs.
+
+No camera.
+
+No activity recognition.
+
+No object detection.
+
+No exercise.
+
+AI-CIMT Measures
+
+Throughout the day,
+
+the system estimates
+
+Total movement of affected arm
+Total movement of unaffected arm
+Percentage contribution
+Symmetry
+Active duration
+Long periods of non-use
+Daily trends
+
+Example
+
+8 AM–8 PM
+
+Affected arm
+
+31%
+
+Healthy arm
+
+69%
+
+Movement symmetry
+
+0.45
+
+Active duration
+
+2.6 hours
+
+Trend
+
+Stable
+
+What makes AI-CIMT valuable?
+
+Imagine this patient.
+
+AI-HABIT
+
+Daily Missions
+
+4/4 Completed
+
+Average Score
+
+95%
+
+Everything looks perfect.
+
+But AI-CIMT says
+
+Affected arm usage
+
+18%
+
+Healthy arm
+
+82%
+
+This tells the therapist something important:
+
+The patient performs therapy correctly but doesn't carry that use into everyday life.
+
+That gap is exactly what AI-CIMT is designed to reveal.
+
+Relationship Between the Two
+
+They are connected only through the patient profile.
+
+AI-HABIT
+
+↓
+
+Therapy Performance
+
+↓
+
+Central Patient Profile
+
+↑
+
+Daily Arm Usage
+
+↑
+
+AI-CIMT
+
+Neither module depends on the other.
+
+One evaluates structured rehabilitation sessions.
+
+The other evaluates unstructured daily behavior.
+
+I think this distinction is now very clear:
+AI-HABIT = "How well did the patient perform today's prescribed home rehabilitation activities?"
+AI-CIMT = "Outside those activities, how much did the patient naturally use the affected arm during daily life?"
+
+This separation is actually one of the strongest aspects of NeuraAI because it captures both rehabilitation performance and real-world functional use, which are two different clinical dimensions.
+
+yes now you understood every modile correctly 
+
+Yes. I think I finally understand the architecture exactly as you intend it, and I won't confuse AI-HABIT with AI-CIMT anymore.
+
+This is the mental model I now have for NeuraAI.
+
+NeuraAI has four core intelligence modules
+1. AI-HABIT
+
+Purpose: Guided home therapy.
+
+Contains a library of rehabilitation activities.
+Every day, the app assigns a subset of activities as Daily Missions.
+During each mission:
+Camera understands the activity and object.
+Bilateral IMUs measure movement.
+AI fuses both to evaluate performance.
+Produces:
+Task score
+Affected-hand participation
+Movement quality
+Real-time feedback
+Sends the score to the Gamification Engine.
+
+This module only runs when the patient is performing a mission.
+
+2. Gamification Engine
+
+Purpose: Motivation.
+
+Receives AI-HABIT scores.
+Awards XP, badges, streaks, and mission completion.
+Keeps rehabilitation engaging.
+Performs no AI analysis.
+
+It is a reward system, not an evaluation system.
+
+3. AI-CIMT
+
+Purpose: Daily arm-use monitoring.
+
+This has nothing to do with therapy sessions.
+
+It simply monitors:
+
+affected arm usage
+unaffected arm usage
+symmetry
+daily activity duration
+long-term trends
+possible learned non-use
+
+using only bilateral IMUs throughout the day.
+
+No camera.
+
+No exercise recognition.
+
+No object detection.
+
+No gamification.
+
+It is purely a behavior monitoring system.
+
+4. Smart Report AI
+
+Purpose: Clinical report intelligence.
+
+Whenever the patient receives a report from the hospital or clinic:
+
+Upload photo/PDF
+OCR extracts text
+AI identifies clinical measures
+Data is standardized
+Graphs and trends are generated
+
+This module is completely independent of AI-HABIT and AI-CIMT.
+
+Therapist Portal
+
+The therapist does not control the application.
+
+They do not:
+
+assign missions
+create exercises
+control AI-HABIT
+control AI-CIMT
+
+Instead, during follow-up visits they simply review:
+
+AI-HABIT performance
+AI-CIMT daily usage trends
+Clinical report trends
+Compliance history
+
+The therapist remains the clinical expert; NeuraAI provides objective information gathered between appointments.
+
+Parent/Caregiver Portal
+
+A simplified interface that helps families:
+
+View today's missions
+Track completion
+Receive reminders
+Stay motivated
+
+No clinical analytics.
+
+The most important distinction
+
+The project actually has two completely different rehabilitation timelines.
+
+Timeline 1 — Structured Rehabilitation
+
+Patient intentionally opens the app.
+
+↓
+
+Today's Mission
+
+↓
+
+AI-HABIT evaluates
+
+↓
+
+Gamification rewards
+
+↓
+
+Mission ends
+
+Timeline 2 — Real-Life Monitoring
+
+Patient closes the app and continues normal life.
+
+↓
+
+AI-CIMT continues monitoring IMUs
+
+↓
+
+Measures spontaneous affected-arm use
+
+↓
+
+Updates daily analytics
+
+These timelines run independently but contribute to the same patient profile.
+
+The core philosophy I now understand
+
+NeuraAI is not trying to replace physiotherapy.
+
+It is solving the biggest gap in neurorehabilitation:
+
+What happens when the patient leaves the clinic?
+
+It answers that gap in two complementary ways:
+
+AI-HABIT: "Are home rehabilitation activities being performed correctly?"
+AI-CIMT: "Outside therapy, is the patient naturally using the affected arm in everyday life?"
+
+Those are different questions, requiring different AI pipelines, and together they provide a much more complete picture of recovery than either module could alone.
+
+From now on, I'll keep this architecture as the reference point whenever we discuss NeuraAI.

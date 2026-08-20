@@ -1,0 +1,1 @@
+"""camera module: exceptions.py"""
