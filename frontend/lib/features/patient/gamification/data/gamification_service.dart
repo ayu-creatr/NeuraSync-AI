@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import '../../../../core/config/api_config.dart';
 import '../../ai_habit/data/models/ai_habit_models.dart';
 
 class GamificationAwardResult {
@@ -39,10 +39,7 @@ class GamificationAwardResult {
 class GamificationService {
   final Dio _dio = Dio();
 
-  String get _baseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    return 'http://10.0.2.2:8000';
-  }
+  String get _baseUrl => ApiConfig.baseUrl;
 
   Future<GamificationAwardResult?> awardSessionRewards({
     required String patientId,

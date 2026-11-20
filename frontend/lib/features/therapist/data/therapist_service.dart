@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import '../../../../core/config/api_config.dart';
 import 'models/therapist_models.dart';
 
 class TherapistService {
@@ -8,7 +9,7 @@ class TherapistService {
       : _dio = dio ??
             Dio(
               BaseOptions(
-                baseUrl: 'http://localhost:8000/api/v1',
+                baseUrl: ApiConfig.apiV1Url,
                 connectTimeout: const Duration(seconds: 30),
                 receiveTimeout: const Duration(seconds: 30),
                 headers: {
@@ -40,7 +41,7 @@ class TherapistService {
       return [
         TherapistPatientListItem(
           patientId: '00000000-0000-0000-0000-000000000000',
-          patientName: 'Eleanor Vance',
+          patientName: 'John Doe',
           age: 64,
           gender: 'Female',
           primaryDiagnosis: 'Post-Stroke Right Hemiparesis',

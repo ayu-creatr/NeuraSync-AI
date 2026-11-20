@@ -3,6 +3,7 @@ import 'package:camera/camera.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../core/config/api_config.dart';
 import '../../core/services/camera_service.dart';
 import 'vision_overlay_painter.dart';
 
@@ -34,12 +35,7 @@ class _CameraPreviewWidgetState extends State<CameraPreviewWidget> {
   bool _isVisionEnabled = false;
   bool _isAnalyzing = false;
 
-  String get _backendUrl {
-    if (kIsWeb) {
-      return 'http://localhost:8000';
-    }
-    return 'http://10.0.2.2:8000';
-  }
+  String get _backendUrl => ApiConfig.baseUrl;
 
   @override
   void initState() {

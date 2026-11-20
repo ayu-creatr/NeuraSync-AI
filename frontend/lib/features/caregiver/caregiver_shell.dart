@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
+import '../../shared/widgets/app_logo.dart';
 import '../auth/presentation/providers/auth_provider.dart';
 import '../notification/presentation/notification_inbox_screen.dart';
 
@@ -22,17 +23,9 @@ class _CaregiverShellState extends ConsumerState<CaregiverShell> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: Container(
-          margin: const EdgeInsets.only(left: 16),
-          padding: const EdgeInsets.all(2),
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.secondaryLight,
-          ),
-          child: const CircleAvatar(
-            backgroundColor: Colors.white,
-            child: Icon(Icons.family_restroom_rounded, color: AppColors.secondary, size: 20),
-          ),
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Image.asset(AppLogo.assetPath, fit: BoxFit.contain),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +35,7 @@ class _CaregiverShellState extends ConsumerState<CaregiverShell> {
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
             ),
             const Text(
-              'Linked Patient: Eleanor Vance',
+              'Linked Patient: John Doe',
               style: TextStyle(fontSize: 11, color: AppColors.secondary, fontWeight: FontWeight.w600),
             ),
           ],
@@ -111,7 +104,7 @@ class _CaregiverShellState extends ConsumerState<CaregiverShell> {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Eleanor completed 2 of 4 morning sessions. Estimated remaining therapy time: 15 mins.',
+                      'John completed 2 of 4 morning sessions. Estimated remaining therapy time: 15 mins.',
                       style: TextStyle(color: Color(0xFF047857), fontSize: 13, height: 1.4),
                     ),
                     const SizedBox(height: 14),

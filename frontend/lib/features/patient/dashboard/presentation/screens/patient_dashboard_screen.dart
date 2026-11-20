@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:neuralink_frontend/core/theme/app_colors.dart';
+import 'package:neuralink_frontend/shared/widgets/app_logo.dart';
 import '../../data/patient_mock_data.dart';
 import '../../../activity_library/presentation/screens/activity_list_screen.dart';
+import 'package:neuralink_frontend/features/auth/presentation/providers/auth_provider.dart';
 import '../../../../../core/providers/websocket_provider.dart';
 import '../../../../../core/services/websocket_service.dart';
 
@@ -20,6 +22,9 @@ class PatientDashboardScreen extends ConsumerWidget {
     final totalCount = PatientMockData.todayMissions.length;
     final progressPct = totalCount > 0 ? completedCount / totalCount : 0.0;
 
+    final authState = ref.watch(authNotifierProvider);
+    final userName = authState.user?.fullName.isNotEmpty == true ? authState.user!.fullName : 'John Doe';
+
     final wsStatusAsync = ref.watch(webSocketStatusProvider);
     final wsStatus = wsStatusAsync.value ?? ConnectionStatus.disconnected;
 
@@ -35,61 +40,77 @@ class PatientDashboardScreen extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.primaryLight,
-                        ),
-                        child: const CircleAvatar(
-                          radius: 22,
-                          backgroundColor: Colors.white,
-                          child: Icon(Icons.person_rounded, color: AppColors.primary, size: 26),
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Good Morning, Eleanor',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.textPrimary,
-                                ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.primaryLight,
+                          ),
+                          child: CircleAvatar(
+                            radius: 22,
+                            backgroundColor: Colors.white,
+                            child: ClipOval(
+                              child: Image.asset(
+                                AppLogo.assetPath,
+                                width: 32,
+                                height: 32,
+                                fit: BoxFit.contain,
                               ),
-                              const SizedBox(width: 8),
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: wsStatus == ConnectionStatus.connected
-                                      ? AppColors.success
-                                      : wsStatus == ConnectionStatus.connecting
-                                          ? AppColors.warning
-                                          : AppColors.error,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      'Good Morning, $userName',
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.textPrimary,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: wsStatus == ConnectionStatus.connected
+                                          ? AppColors.success
+                                          : wsStatus == ConnectionStatus.connecting
+                                              ? AppColors.warning
+                                              : AppColors.error,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 2),
+                              const Text(
+                                'Right Arm Recovery Track • Day 18',
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 2),
-                          const Text(
-                            'Right Arm Recovery Track • Day 18',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   // Quick Activity Library Action
                   IconButton(
                     onPressed: () {
@@ -170,7 +191,7 @@ class PatientDashboardScreen extends ConsumerWidget {
 
               // Hero Daily Progress Card (Clean White Surface with Soft Shadow)
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
@@ -188,14 +209,18 @@ class PatientDashboardScreen extends ConsumerWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
-                          "Today's Prescriptions",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textPrimary,
+                        const Expanded(
+                          child: Text(
+                            "Today's Prescriptions",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textPrimary,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
@@ -224,8 +249,11 @@ class PatientDashboardScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
                         _buildStatBadge(Icons.timer_outlined, '37 Mins Total', AppColors.info),
                         _buildStatBadge(Icons.insights, '88.5% Symmetry', AppColors.success),
@@ -350,13 +378,14 @@ class PatientDashboardScreen extends ConsumerWidget {
 
   Widget _buildStatBadge(IconData icon, String label, Color color) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: color),
-        const SizedBox(width: 6),
+        Icon(icon, size: 14, color: color),
+        const SizedBox(width: 4),
         Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 11,
             fontWeight: FontWeight.w600,
             color: color,
           ),

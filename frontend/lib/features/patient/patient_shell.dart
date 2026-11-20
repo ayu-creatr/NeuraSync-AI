@@ -43,7 +43,7 @@ class _PatientShellState extends ConsumerState<PatientShell> {
         children: pages,
       ),
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         decoration: const BoxDecoration(
           color: Colors.white,
           border: Border(
@@ -89,8 +89,8 @@ class _PatientShellState extends ConsumerState<PatientShell> {
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
         padding: EdgeInsets.symmetric(
-          horizontal: isSelected ? 14 : 10,
-          vertical: 8,
+          horizontal: isSelected ? 10 : 6,
+          vertical: 6,
         ),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.primaryLight : Colors.transparent,
@@ -104,7 +104,7 @@ class _PatientShellState extends ConsumerState<PatientShell> {
               children: [
                 Icon(
                   isSelected ? activeIcon : inactiveIcon,
-                  size: 22,
+                  size: 20,
                   color: isSelected ? AppColors.primary : AppColors.textSecondary,
                 ),
                 if (badgeCount > 0)
@@ -132,12 +132,12 @@ class _PatientShellState extends ConsumerState<PatientShell> {
               ],
             ),
             if (isSelected) ...[
-              const SizedBox(width: 6),
+              const SizedBox(width: 4),
               Text(
                 label,
                 style: const TextStyle(
                   color: AppColors.primary,
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.2,
                 ),

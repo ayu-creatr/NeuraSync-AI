@@ -20,7 +20,7 @@ class NeuraApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'NeuroSync AI',
+      title: 'NeuraSync AI',
       theme: AppTheme.lightTheme,
       routerConfig: router,
       debugShowCheckedModeBanner: false,

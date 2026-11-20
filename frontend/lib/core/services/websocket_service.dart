@@ -3,17 +3,12 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import '../config/api_config.dart';
+
 enum ConnectionStatus { connecting, connected, disconnected }
 
 class WebSocketService {
-  String get _baseUrl {
-    if (kIsWeb) {
-      // Use localhost when running on Chrome/Web
-      return 'ws://localhost:8000/api/v1/realtime/ws';
-    }
-    // Use 10.0.2.2 for Android emulator loopback
-    return 'ws://10.0.2.2:8000/api/v1/realtime/ws';
-  }
+  String get _baseUrl => ApiConfig.wsUrl;
 
   WebSocketChannel? _channel;
   ConnectionStatus _status = ConnectionStatus.disconnected;

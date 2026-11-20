@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import '../../../../core/config/api_config.dart';
 import 'models/report_models.dart';
 
 class ReportsService {
@@ -8,7 +9,7 @@ class ReportsService {
       : _dio = dio ??
             Dio(
               BaseOptions(
-                baseUrl: 'http://localhost:8000/api/v1',
+                baseUrl: ApiConfig.apiV1Url,
                 connectTimeout: const Duration(seconds: 30),
                 receiveTimeout: const Duration(seconds: 30),
                 headers: {
@@ -81,7 +82,7 @@ class ReportsService {
   LongitudinalIntelligenceResponse _getFallbackIntelligence(String patientId, int windowWeeks) {
     return LongitudinalIntelligenceResponse(
       patientId: patientId,
-      patientName: 'Eleanor Vance',
+      patientName: 'John Doe',
       evaluationWindowWeeks: windowWeeks,
       lastVisitDate: '2026-07-15',
       currentEvaluationDate: '2026-08-12',

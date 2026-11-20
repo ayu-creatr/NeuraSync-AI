@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NeuraSync IMU Experiment — Accelerometer + Gyroscope @ 50 Hz -->
+<!-- Load this in PhyPhox: open URL in Safari on phone → "Open in PhyPhox" -->
+<phyphox version="1.7" locale="en">
+    <title>NeuraSync IMU</title>
+    <category>NeuraSync</category>
+    <description>6-axis IMU experiment for NeuraSync physiotherapy AI.
+Streams accX, accY, accZ (m/s²) and gyroX, gyroY, gyroZ (rad/s)
+via remote HTTP at port 8080.</description>
+    <icon format="base64">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==</icon>
+
+    <data-containers>
+        <!-- append mode: buffer always holds last N valid readings, never resets to null -->
+        <container size="250" static="false">accX</container>
+        <container size="250" static="false">accY</container>
+        <container size="250" static="false">accZ</container>
+        <container size="250" static="false">gyroX</container>
+        <container size="250" static="false">gyroY</container>
+        <container size="250" static="false">gyroZ</container>
+        <container size="250" static="false">t_acc</container>
+        <container size="250" static="false">t_gyro</container>
+    </data-containers>
+
+    <input>
+        <!-- Accelerometer — includes gravity, 50 Hz -->
+        <sensor type="accelerometer" rate="50">
+            <output component="x">accX</output>
+            <output component="y">accY</output>
+            <output component="z">accZ</output>
+            <output component="t">t_acc</output>
+        </sensor>
+        <!-- Gyroscope — angular velocity rad/s, 50 Hz -->
+        <sensor type="gyroscope" rate="50">
+            <output component="x">gyroX</output>
+            <output component="y">gyroY</output>
+            <output component="z">gyroZ</output>
+            <output component="t">t_gyro</output>
+        </sensor>
+    </input>
+
+    <views>
+        <view label="Accelerometer">
+            <graph label="Acceleration X" timeOnX="true" labelX="t (s)" labelY="ax (m/s²)" color="red">
+                <input axis="x">t_acc</input>
+                <input axis="y">accX</input>
+            </graph>
+            <graph label="Acceleration Y" timeOnX="true" labelX="t (s)" labelY="ay (m/s²)" color="green">
+                <input axis="x">t_acc</input>
+                <input axis="y">accY</input>
+            </graph>
+            <graph label="Acceleration Z" timeOnX="true" labelX="t (s)" labelY="az (m/s²)" color="blue">
+                <input axis="x">t_acc</input>
+                <input axis="y">accZ</input>
+            </graph>
+        </view>
+        <view label="Gyroscope">
+            <graph label="Gyroscope X" timeOnX="true" labelX="t (s)" labelY="gx (rad/s)" color="red">
+                <input axis="x">t_gyro</input>
+                <input axis="y">gyroX</input>
+            </graph>
+            <graph label="Gyroscope Y" timeOnX="true" labelX="t (s)" labelY="gy (rad/s)" color="green">
+                <input axis="x">t_gyro</input>
+                <input axis="y">gyroY</input>
+            </graph>
+            <graph label="Gyroscope Z" timeOnX="true" labelX="t (s)" labelY="gz (rad/s)" color="blue">
+                <input axis="x">t_gyro</input>
+                <input axis="y">gyroZ</input>
+            </graph>
+        </view>
+    </views>
+
+    <export>
+        <set name="Accelerometer">
+            <data name="t">t_acc</data>
+            <data name="accX">accX</data>
+            <data name="accY">accY</data>
+            <data name="accZ">accZ</data>
+        </set>
+        <set name="Gyroscope">
+            <data name="t">t_gyro</data>
+            <data name="gyroX">gyroX</data>
+            <data name="gyroY">gyroY</data>
+            <data name="gyroZ">gyroZ</data>
+        </set>
+    </export>
+</phyphox>
