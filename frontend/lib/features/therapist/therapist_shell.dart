@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
 import '../auth/presentation/providers/auth_provider.dart';
 import 'presentation/screens/patient_roster_screen.dart';
+import 'presentation/screens/therapist_analytics_screen.dart';
 
 class TherapistShell extends ConsumerStatefulWidget {
   const TherapistShell({super.key});
@@ -20,7 +21,7 @@ class _TherapistShellState extends ConsumerState<TherapistShell> {
 
     final List<Widget> pages = [
       const PatientRosterScreen(),
-      const _TherapistAnalyticsPlaceholderScreen(),
+      const TherapistAnalyticsScreen(),
       const _TherapistProfilePlaceholderScreen(),
     ];
 

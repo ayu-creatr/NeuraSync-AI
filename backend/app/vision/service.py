@@ -89,7 +89,7 @@ def _get_pose_solutions():
         import mediapipe as mp
         _pose_solution = mp.solutions.pose.Pose(
             static_image_mode=False,
-            model_complexity=1,
+            model_complexity=0,
             min_detection_confidence=0.5,
             min_tracking_confidence=0.5,
         )
@@ -227,8 +227,8 @@ def analyze_frame(image_bytes: bytes) -> dict:
 
     h, w = image_bgr.shape[:2]
 
-    # Downscale high-resolution frames to 480px max for ultra-low latency CPU model inference
-    max_dim = 480
+    # Downscale high-resolution frames to 320px max for low-latency CPU model inference
+    max_dim = 320
     if max(h, w) > max_dim:
         scale = max_dim / float(max(h, w))
         infer_w, infer_h = int(w * scale), int(h * scale)
@@ -271,7 +271,7 @@ def analyze_frame(image_bytes: bytes) -> dict:
     if _yolo_frame_count % 5 == 1:
         try:
             yolo = _get_yolo()
-            results = yolo.predict(image_rgb, verbose=False, conf=0.35)
+            results = yolo.predict(image_rgb, imgsz=320, verbose=False, conf=0.35)
             new_objects = []
             if results and len(results) > 0:
                 for box in results[0].boxes:
@@ -304,5 +304,24 @@ def analyze_frame(image_bytes: bytes) -> dict:
         "frame_height": h,
         "processing_time_ms": processing_ms,
     }
+
+
+def warmup_vision_models() -> None:
+    """Pre-load MediaPipe and YOLO models on startup to avoid first-frame latency."""
+    api = _detect_mp_api()
+    try:
+        if api == "solutions":
+            _get_hands_solutions()
+            _get_pose_solutions()
+        elif api == "tasks":
+            _get_hands_tasks()
+            _get_pose_tasks()
+    except Exception as e:
+        print(f"[Vision] MediaPipe warmup error: {e}")
+
+    try:
+        _get_yolo()
+    except Exception as e:
+        print(f"[Vision] YOLO warmup error: {e}")
 
 

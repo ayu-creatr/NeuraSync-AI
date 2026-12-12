@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import '../../../../core/constants/api_config.dart';
 import 'models/report_models.dart';
 
 class ReportsService {
@@ -8,10 +9,11 @@ class ReportsService {
       : _dio = dio ??
             Dio(
               BaseOptions(
-                baseUrl: 'http://localhost:8000/api/v1',
+                baseUrl: ApiConfig.apiV1,
                 connectTimeout: const Duration(seconds: 30),
                 receiveTimeout: const Duration(seconds: 30),
                 headers: {
+                  ...ApiConfig.tunnelHeaders,
                   'Authorization': 'Bearer mock_access_token',
                 },
               ),

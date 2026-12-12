@@ -2,6 +2,8 @@
 NeuraAI Backend Application Entry Point
 Phase 0 Project Initialization
 """
+import asyncio
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
@@ -9,9 +11,17 @@ from app.core.logging import setup_logging
 from app.core.exceptions import NeuraException, neura_exception_handler
 from app.common.response import APIResponse
 from app.api.v1.router import api_v1_router
+from app.vision.service import warmup_vision_models
 
 # Initialize structured logging
 setup_logging()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    loop = asyncio.get_running_loop()
+    loop.run_in_executor(None, warmup_vision_models)
+    yield
+
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -19,7 +29,8 @@ app = FastAPI(
     version=settings.VERSION,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url=f"{settings.API_V1_STR}/docs",
-    redoc_url=f"{settings.API_V1_STR}/redoc"
+    redoc_url=f"{settings.API_V1_STR}/redoc",
+    lifespan=lifespan,
 )
 
 # CORS Middleware configuration

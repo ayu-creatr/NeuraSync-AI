@@ -11,9 +11,10 @@ class PhyphoxProvider implements SensorProvider {
   
   Timer? _streamingTimer;
   bool _isListening = false;
+  bool _isFetching = false;
 
   // Configuration for your phone's Phyphox server
-  static const String _phyphoxUrl = 'http://10.149.97.118:8080/get?accX&accY&accZ&gyroX&gyroY&gyroZ';
+  static const String _phyphoxUrl = 'http://10.233.58.239:8080/get?accX&accY&accZ&gyrX&gyrY&gyrZ&gyroX&gyroY&gyroZ';
 
   // Calibration offsets
   double _offX = 0.0;
@@ -42,36 +43,30 @@ class PhyphoxProvider implements SensorProvider {
         timer.cancel();
         return;
       }
+      if (_isFetching) return;
+      _isFetching = true;
       final now = DateTime.now().millisecondsSinceEpoch;
       
       try {
-        // Fetch from Phyphox Server with 150ms timeout to avoid network jitter timeouts
-        final response = await _dio.get(_phyphoxUrl).timeout(const Duration(milliseconds: 150));
+        // Fetch from Phyphox Server with 800ms timeout to accommodate Wi-Fi hotspot latency
+        final response = await _dio.get(_phyphoxUrl).timeout(const Duration(milliseconds: 800));
         if (response.statusCode == 200 && response.data != null) {
           final data = response.data;
           final buffer = data['buffer'];
           
-          if (buffer != null) {
+          if (buffer is Map<String, dynamic>) {
             // Read Accelerometer values (checking standard experiment naming)
-            final accXBuf = buffer['accX']?['buffer'] as List?;
-            final accYBuf = buffer['accY']?['buffer'] as List?;
-            final accZBuf = buffer['accZ']?['buffer'] as List?;
-            
-            // Read Gyroscope values
-            final gyroXBuf = buffer['gyroX']?['buffer'] as List?;
-            final gyroYBuf = buffer['gyroY']?['buffer'] as List?;
-            final gyroZBuf = buffer['gyroZ']?['buffer'] as List?;
+            final accX = _latestValue(buffer, const ['accX']);
+            final accY = _latestValue(buffer, const ['accY']);
+            final accZ = _latestValue(buffer, const ['accZ']);
 
-            double accX = (accXBuf != null && accXBuf.isNotEmpty) ? (accXBuf.last as num).toDouble() : 0.0;
-            double accY = (accYBuf != null && accYBuf.isNotEmpty) ? (accYBuf.last as num).toDouble() : 0.0;
-            double accZ = (accZBuf != null && accZBuf.isNotEmpty) ? (accZBuf.last as num).toDouble() : 0.0;
-
-            double gyroX = (gyroXBuf != null && gyroXBuf.isNotEmpty) ? (gyroXBuf.last as num).toDouble() : 0.0;
-            double gyroY = (gyroYBuf != null && gyroYBuf.isNotEmpty) ? (gyroYBuf.last as num).toDouble() : 0.0;
-            double gyroZ = (gyroZBuf != null && gyroZBuf.isNotEmpty) ? (gyroZBuf.last as num).toDouble() : 0.0;
+            // Read Gyroscope values (supports both phyphox 'gyrX' and custom 'gyroX')
+            final gyroX = _latestValue(buffer, const ['gyrX', 'gyroX']);
+            final gyroY = _latestValue(buffer, const ['gyrY', 'gyroY']);
+            final gyroZ = _latestValue(buffer, const ['gyrZ', 'gyroZ']);
 
             // Debug log to confirm successful data transfer
-            print("Phyphox Connected! Accelerometer: [${accX.toStringAsFixed(2)}, ${accY.toStringAsFixed(2)}, ${accZ.toStringAsFixed(2)}]");
+            print("Phyphox Connected! Acc: [${accX.toStringAsFixed(2)}, ${accY.toStringAsFixed(2)}, ${accZ.toStringAsFixed(2)}] | Gyro: [${gyroX.toStringAsFixed(2)}, ${gyroY.toStringAsFixed(2)}, ${gyroZ.toStringAsFixed(2)}]");
 
             _accelController.add(SensorData(
               x: accX - _offX,
@@ -92,6 +87,8 @@ class PhyphoxProvider implements SensorProvider {
       } catch (e) {
         // Fallback to simulated data if server is unreachable, timed out, or blocked by CORS in Web build
         print("Phyphox real-time fetch error (falling back to simulation): $e");
+      } finally {
+        _isFetching = false;
       }
 
       // Simulation Fallback
@@ -123,6 +120,7 @@ class PhyphoxProvider implements SensorProvider {
   Future<void> stopListening() async {
     _streamingTimer?.cancel();
     _isListening = false;
+    _isFetching = false;
   }
 
   @override
@@ -138,6 +136,16 @@ class PhyphoxProvider implements SensorProvider {
     stopListening();
     _accelController.close();
     _gyroController.close();
+  }
+
+  double _latestValue(Map<String, dynamic> buffer, List<String> keys) {
+    for (final key in keys) {
+      final list = buffer[key]?['buffer'] as List?;
+      if (list != null && list.isNotEmpty && list.last is num) {
+        return (list.last as num).toDouble();
+      }
+    }
+    return 0.0;
   }
 }
 

@@ -62,16 +62,18 @@ class MissionNotifier extends StateNotifier<MissionState> {
   }
 
   Future<MissionSessionModel?> startSession(String missionId) async {
-    state = state.copyWith(isLoading: true, errorMessage: null);
     try {
       final session = await _repo.startSession(missionId);
-      state = state.copyWith(isLoading: false, activeSession: session);
-      await fetchMissions(); // reload updated list
+      state = state.copyWith(activeSession: session);
       return session;
     } catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.toString());
       return null;
     }
+  }
+
+  Future<void> refreshMissions() async {
+    await fetchMissions();
   }
 
   Future<void> completeSession(String sessionId, double score) async {

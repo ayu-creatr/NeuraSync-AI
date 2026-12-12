@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:camera/camera.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../core/constants/api_config.dart';
 import '../../core/services/camera_service.dart';
 import 'vision_overlay_painter.dart';
 
@@ -34,12 +34,7 @@ class _CameraPreviewWidgetState extends State<CameraPreviewWidget> {
   bool _isVisionEnabled = false;
   bool _isAnalyzing = false;
 
-  String get _backendUrl {
-    if (kIsWeb) {
-      return 'http://localhost:8000';
-    }
-    return 'http://10.0.2.2:8000';
-  }
+  String get _backendUrl => ApiConfig.baseUrl;
 
   @override
   void initState() {
@@ -119,6 +114,7 @@ class _CameraPreviewWidgetState extends State<CameraPreviewWidget> {
         '$_backendUrl/api/v1/vision/analyze-frame',
         data: formData,
         options: Options(
+          headers: {...ApiConfig.tunnelHeaders},
           receiveTimeout: const Duration(seconds: 30),
           sendTimeout: const Duration(seconds: 30),
         ),
@@ -168,6 +164,7 @@ class _CameraPreviewWidgetState extends State<CameraPreviewWidget> {
       final response = await _dio.post(
         '$_backendUrl/api/v1/camera/upload-frame',
         data: formData,
+        options: Options(headers: {...ApiConfig.tunnelHeaders}),
       );
 
       if (response.statusCode == 200 && response.data['success'] == true) {
@@ -221,6 +218,7 @@ class _CameraPreviewWidgetState extends State<CameraPreviewWidget> {
         final response = await _dio.post(
           '$_backendUrl/api/v1/camera/upload-video',
           data: formData,
+          options: Options(headers: {...ApiConfig.tunnelHeaders}),
         );
 
         if (response.statusCode == 200 && response.data['success'] == true) {
