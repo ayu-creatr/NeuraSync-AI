@@ -30,7 +30,7 @@ class CaregiverService:
     def _get_default_patient_profile(self, patient_id: Optional[uuid.UUID] = None) -> LinkedPatientProfile:
         return LinkedPatientProfile(
             patient_id=patient_id or self.DEFAULT_PATIENT_ID,
-            patient_name="Eleanor Vance",
+            patient_name="John Doe",
             age=64,
             gender="Female",
             primary_diagnosis="Post-Stroke Right Hemiparesis",
@@ -108,7 +108,7 @@ class CaregiverService:
             weekly_adherence_pct=88.5,
             active_reminders_count=len(active_reminders),
             needs_assistance_alert=False,
-            encouragement_tip="Eleanor is doing great! She is only 1 exercise away from completing today's target."
+            encouragement_tip="John is doing great! He is only 1 exercise away from completing today's target."
         )
 
     async def get_patient_missions(

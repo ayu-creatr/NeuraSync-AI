@@ -35,11 +35,15 @@ class _TrendChartWidgetState extends State<TrendChartWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                Row(
-                  children: const [
+                const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                     Icon(Icons.show_chart_rounded, color: AppColors.primary, size: 20),
                     SizedBox(width: 8),
                     Text(

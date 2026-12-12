@@ -36,6 +36,14 @@ class ApiConfig {
   /// Convenience: baseUrl + /api/v1
   static String get apiV1 => '$baseUrl/api/v1';
 
+  /// WebSocket URL derived from [baseUrl].
+  static String get wsUrl {
+    final uri = Uri.parse(baseUrl);
+    final wsScheme = uri.scheme == 'https' ? 'wss' : 'ws';
+    final portPart = uri.hasPort ? ':${uri.port}' : '';
+    return '$wsScheme://${uri.host}$portPart/api/v1/realtime/ws';
+  }
+
   /// Extra headers required when using localtunnel.
   /// Localtunnel shows an HTML interstitial page on first request
   /// unless this header is present — which breaks JSON API calls.

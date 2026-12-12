@@ -28,7 +28,7 @@ class TherapistService:
         demo_patients = [
             TherapistPatientListItem(
                 patient_id=uuid.UUID("00000000-0000-0000-0000-000000000000"),
-                patient_name="Eleanor Vance",
+                patient_name="John Doe",
                 age=64,
                 gender="Female",
                 primary_diagnosis="Post-Stroke Right Hemiparesis",
@@ -88,7 +88,7 @@ class TherapistService:
 
         return TherapistPatientDossier(
             patient_id=patient_id,
-            patient_name="Eleanor Vance",
+            patient_name="John Doe",
             age=64,
             gender="Female",
             primary_diagnosis="Post-Stroke Right Hemiparesis",

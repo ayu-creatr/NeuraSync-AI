@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:neuralink_frontend/core/theme/app_colors.dart';
+import 'package:neuralink_frontend/shared/widgets/app_logo.dart';
 import 'package:neuralink_frontend/features/auth/presentation/providers/auth_provider.dart';
 
 class PatientProfileScreen extends ConsumerWidget {
@@ -24,12 +25,12 @@ class PatientProfileScreen extends ConsumerWidget {
                   children: [
                     const CircleAvatar(
                       radius: 40,
-                      backgroundColor: AppColors.primary,
-                      child: Icon(Icons.person, size: 40, color: Colors.white),
+                      backgroundColor: AppColors.primaryLight,
+                      child: AppLogo(size: 48),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      authState.user?.fullName ?? 'Alex Johnson',
+                      authState.user?.fullName ?? 'John Doe',
                       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                     Text(

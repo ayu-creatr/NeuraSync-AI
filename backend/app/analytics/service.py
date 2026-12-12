@@ -151,7 +151,7 @@ class AnalyticsService:
             LearnedNonUseRiskItem(
                 risk_id=uuid.UUID("a2222222-2222-2222-2222-222222222222"),
                 patient_id=uuid.UUID("00000000-0000-0000-0000-000000000000"),
-                patient_name="Eleanor Vance",
+                patient_name="John Doe",
                 severity=RiskSeverity.MODERATE,
                 risk_factor="Mild Trunk Compensation during Overhead Reaches",
                 affected_arm_use_pct=34.8,

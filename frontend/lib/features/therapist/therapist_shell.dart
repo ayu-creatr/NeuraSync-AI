@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
+import '../../shared/widgets/app_logo.dart';
 import '../auth/presentation/providers/auth_provider.dart';
 import 'presentation/screens/patient_roster_screen.dart';
 import 'presentation/screens/therapist_analytics_screen.dart';
@@ -27,6 +28,10 @@ class _TherapistShellState extends ConsumerState<TherapistShell> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Image.asset(AppLogo.assetPath, fit: BoxFit.contain),
+        ),
         title: Text('Therapist Portal — Dr. ${authState.user?.fullName ?? "Jenkins"}'),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,

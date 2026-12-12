@@ -340,7 +340,7 @@ def generate_longitudinal_intelligence(
 
     return LongitudinalIntelligenceResponse(
         patient_id=patient_id,
-        patient_name="Eleanor Vance",
+        patient_name="John Doe",
         evaluation_window_weeks=window_weeks,
         last_visit_date=last_visit_str,
         current_evaluation_date=curr_eval_str,

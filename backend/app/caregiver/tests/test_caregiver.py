@@ -29,7 +29,7 @@ async def test_get_caregiver_overview(caregiver_service):
 
     assert overview.caregiver_id == caregiver_id
     assert overview.caregiver_name == "Mary Vance"
-    assert overview.patient.patient_name == "Eleanor Vance"
+    assert overview.patient.patient_name == "John Doe"
     assert overview.today_missions_total > 0
     assert overview.today_missions_completed >= 0
     assert 0.0 <= overview.daily_progress_pct <= 100.0
@@ -72,7 +72,7 @@ async def test_reminder_crud_lifecycle(caregiver_service):
         category=ReminderCategory.EXERCISE,
         scheduled_time="03:30 PM",
         repeat=ReminderRepeatFrequency.DAILY,
-        notes="Help Eleanor position arm comfortably on pillow."
+        notes="Help John position arm comfortably on pillow."
     )
     created = await caregiver_service.create_reminder(caregiver_id, create_req)
     assert created.title == "Afternoon Arm Stretching & Range of Motion"
